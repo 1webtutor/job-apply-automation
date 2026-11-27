@@ -1,4 +1,4 @@
-# JobPilot AI — Job Apply Automation & Invisible Interview Helper
+# JobPilot AI — Job Apply Automation 
 
 A full-stack **Job Application Automation** and **Invisible Interview Helper** platform consisting of:
 
