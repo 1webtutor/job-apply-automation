@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JobPilot Companion</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="titlebar" data-tauri-drag-region>
+      <div class="brand" data-tauri-drag-region>
+        <span class="dot"></span>
+        <span>JobPilot AI</span>
+        <span id="stealth-badge" class="badge badge-stealth">INVISIBLE</span>
+      </div>
+      <div class="controls">
+        <button id="btn-clickthrough" title="Toggle Click-Through (Ctrl+Shift+X)">Ghost</button>
+        <button id="btn-stealth" title="Toggle WDA_EXCLUDEFROMCAPTURE">Stealth</button>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="interview">Interview Helper</button>
+      <button class="tab" data-tab="apply">Auto-Apply</button>
+      <button class="tab" data-tab="settings">Connect</button>
+    </nav>
+
+    <main class="content">
+      <!-- TAB 1: INVISIBLE INTERVIEW HELPER -->
+      <section id="tab-interview" class="panel active">
+        <div class="row">
+          <select id="interview-mode">
+            <option value="behavioral">Behavioral (STAR)</option>
+            <option value="coding">Live Coding</option>
+            <option value="system_design">System Design</option>
+            <option value="hr">HR / General</option>
+          </select>
+          <button id="btn-session" class="btn-primary">Start Session</button>
+        </div>
+
+        <div class="row">
+          <button id="btn-mic" class="btn-secondary">Start Mic Listen</button>
+          <button id="btn-capture" class="btn-secondary">Capture Screen (Ctrl+Shift+A)</button>
+        </div>
+
+        <textarea id="question-input" rows="3" placeholder="Live transcript appears here, or paste/type interviewer question or coding prompt..."></textarea>
+        <button id="btn-ask" class="btn-primary full">Get Real-Time Answer</button>
+
+        <div id="answer-box" class="answer-card hidden">
+          <div class="answer-meta">
+            <span id="answer-source">AI Copilot</span>
+            <span id="answer-latency"></span>
+          </div>
+          <p id="answer-summary" class="summary"></p>
+          <ul id="answer-bullets" class="bullets"></ul>
+          <pre id="answer-code" class="code hidden"></pre>
+        </div>
+      </section>
+
+      <!-- TAB 2: JOB AUTOMATION APPLY -->
+      <section id="tab-apply" class="panel">
+        <div class="row">
+          <button id="btn-worker-start" class="btn-primary">Start Playwright Worker</button>
+          <button id="btn-worker-stop" class="btn-secondary">Stop Worker</button>
+        </div>
+        <div class="row">
+          <input id="job-url-input" type="url" placeholder="Job URL (LinkedIn, Indeed, Naukri, Workday, Lever, Greenhouse)" />
+          <select id="apply-mode">
+            <option value="assisted">Assisted Fill</option>
+            <option value="auto">Auto Apply</option>
+          </select>
+        </div>
+        <div class="row">
+          <button id="btn-queue-job" class="btn-primary">Queue Job</button>
+          <button id="btn-refresh-runs" class="btn-secondary">Refresh Queue</button>
+        </div>
+        <div id="runs-list" class="runs-list"></div>
+      </section>
+
+      <!-- TAB 3: CONNECTION SETTINGS -->
+      <section id="tab-settings" class="panel">
+        <label>Laravel API URL
+          <input id="cfg-url" type="url" placeholder="http://127.0.0.1:8000" />
+        </label>
+        <label>Sanctum API Token
+          <input id="cfg-token" type="password" placeholder="Paste token from Settings -> API access tokens" />
+        </label>
+        <label>Organization ID (optional)
+          <input id="cfg-org" type="text" placeholder="Leave blank for default org" />
+        </label>
+        <button id="btn-save-cfg" class="btn-primary full">Save Connection</button>
+        <p id="status-msg" class="status-msg"></p>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
